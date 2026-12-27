@@ -26,6 +26,7 @@
 --accbg:light-dark(#dcefeb,#1f3a37);--hold:light-dark(#9a6820,#e0b066);--sold:light-dark(#8a4b5a,#e39aab)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif;overflow-x:clip;padding-bottom:90px}
 h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05}
 header{padding:calc(22px + env(safe-area-inset-top)) max(5vw,16px) 6px;display:flex;align-items:center;gap:12px}
@@ -114,6 +115,56 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 .authbox h2{font-size:30px;margin:0 0 4px}
 .amsg{font-size:15px;min-height:1.5em;margin:12px 0 0}
 .linkbtn{background:none;border:0;color:var(--acc);font:inherit;font-size:15px;min-height:44px;cursor:pointer;text-decoration:underline;padding:0}
+
+/* ---- Desert boho layer: arches, block-print band, sand/terracotta/sage ---- */
+:root{--bg:light-dark(#f5ede2,#1e1915);--card:light-dark(#fffaf3,#29221d);--line:light-dark(#e6d6c2,#3d332b);
+--ink:light-dark(#3b2f27,#f0e6da);--mut:light-dark(#7a6a5b,#b5a593);--acc:light-dark(#a9532f,#e39a76);--accbg:light-dark(#f4dfd2,#3d281e);
+--sage:light-dark(#5f6f4e,#a9bb94);--sagebg:light-dark(#e3e8d8,#2a3324);--turq:light-dark(#2c7a74,#6cc2b9);--sand:light-dark(#ecdcc6,#2f2620);
+--print:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='20'%3E%3Cpath d='M16 3l6 7-6 7-6-7z' fill='none' stroke='%23a9532f' stroke-width='1.3'/%3E%3Ccircle cx='16' cy='10' r='1.6' fill='%232c7a74'/%3E%3Ccircle cx='0' cy='10' r='1.4' fill='%23a9532f'/%3E%3Ccircle cx='32' cy='10' r='1.4' fill='%23a9532f'/%3E%3C/svg%3E")}
+header{background:var(--sand);padding-bottom:16px;position:relative}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:20px;background:var(--print) repeat-x center;opacity:.85}
+header h1{font-size:36px;letter-spacing:.2px}
+header svg{color:var(--acc)}
+.proto{margin-top:18px}
+.btn{border-radius:999px}
+.btn.acc{background:var(--acc)}
+.fab{background:var(--acc);box-shadow:0 8px 22px color-mix(in srgb,var(--acc) 35%,transparent)}
+.chip{border-radius:999px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.stat{border-radius:60px 60px 14px 14px;text-align:center;padding:14px 8px 10px}
+.stat b{font-size:30px}
+.sugg{background:var(--sagebg);border-radius:22px}
+.sugg .btn.acc{background:var(--sage)}
+.item{border-radius:18px}
+.item img,.item .ph{border-radius:38px 38px 10px 10px;height:84px}
+.b-Available,.b-Complete{background:var(--sagebg);color:var(--sage)}
+.price{color:var(--ink)}
+nav button[aria-current=true]{color:var(--acc)}
+nav button[aria-current=true]::before{content:"";display:block;width:6px;height:6px;border-radius:50%;background:var(--turq);margin:0 auto 4px}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.panel{border-radius:28px 28px 0 0}
+.panel::before{content:"";display:block;height:14px;margin:-6px -4px 8px;background:var(--print) repeat-x center;opacity:.6}
+.authbox{border-radius:120px 120px 18px 18px;padding-top:44px;text-align:center}
+.authbox form,.authbox .amsg{text-align:left}
+.photos img,.addph{border-radius:40px 40px 10px 10px}
+.othumbs img,.othumbs .ph{border-radius:30px 30px 8px 8px}
+.ocard{border-radius:18px}
+details{border-radius:18px}
+.dots .dot{box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+/* view toggle + gallery */
+.viewtog{display:flex;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:3px;flex:none}
+.viewtog button{border:0;background:none;width:40px;height:38px;border-radius:999px;color:var(--mut);cursor:pointer;display:grid;place-items:center}
+.viewtog button[aria-pressed=true]{background:var(--acc);color:#fff}
+.list.gallery{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:999px 999px 18px 18px;padding:8px 8px 12px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.gcard .arch{display:block;aspect-ratio:4/5;border-radius:999px 999px 12px 12px;overflow:hidden;background:linear-gradient(135deg,#e9d8c3,#cdb59a);position:relative}
+.gcard .arch img{width:100%;height:100%;object-fit:cover;display:block}
+.gcard .arch .ph{width:100%;height:100%;border-radius:0}
+.gcard .gt{font-size:15px;font-weight:500;line-height:1.25;margin-top:6px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.gcard .gp{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;white-space:nowrap}
+.gcard .gm{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.gcard .badge{margin:0}
+.gcard .soldtag{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:var(--card);color:var(--sold);font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px}
 .toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;max-width:90vw}
 .toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
@@ -121,7 +172,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 </head>
 <body>
 <header>
-<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="20" cy="20" r="7"/><path d="M20 4v6M20 30v6M4 20h6M30 20h6M8.7 8.7l4.2 4.2M27.1 27.1l4.2 4.2M8.7 31.3l4.2-4.2M27.1 12.9l4.2-4.2"/></g><circle cx="20" cy="20" r="2.4" fill="#2c7a74"/></svg>
+<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="20" cy="20" r="7"/><path d="M20 4v6M20 30v6M4 20h6M30 20h6M8.7 8.7l4.2 4.2M27.1 27.1l4.2 4.2M8.7 31.3l4.2-4.2M27.1 12.9l4.2-4.2"/></g><circle cx="20" cy="20" r="2.4" fill="var(--turq)"/></svg>
 <h1>Casita Sanwell</h1>
 </header>
 <p class="proto" id="syncLine"></p>
@@ -143,7 +194,8 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <main id="vItems" hidden>
 <div id="sugg"></div>
 <div class="stats" id="stats"></div>
-<div class="bar"><input id="q" type="search" placeholder="Search brand, title, size" aria-label="Search items"><button class="btn alt sm" id="fToggle" aria-expanded="false">Filter &amp; sort</button></div>
+<div class="bar"><input id="q" type="search" placeholder="Search brand, title, size" aria-label="Search items"><div class="viewtog" role="group" aria-label="View"><button id="vList" aria-pressed="true" aria-label="List view"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button id="vGal" aria-pressed="false" aria-label="Gallery view"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 16V7a3.5 3.5 0 0 1 7 0v9zM10 16V7a3.5 3.5 0 0 1 7 0v9z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button></div></div>
+<div class="bar" style="margin-top:0"><button class="btn alt sm" id="fToggle" aria-expanded="false" style="width:100%">Filter &amp; sort</button></div>
 <div class="fpanel" id="fpanel" hidden>
 <h4>Sort</h4><div class="chips wrapchips" id="fSort"></div>
 <h4>Size</h4><div class="chips wrapchips" id="fSizes"></div>
@@ -208,9 +260,9 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <label>Photos (up to 3, first one is the big one)</label>
 <div class="photos" id="fPhotos"></div>
 <input type="file" id="fFile" accept="image/*" multiple hidden>
-<label>Title<input id="fTitle" placeholder="Harper Desert Road Tee"></label>
+<label>Title<input id="fTitle" placeholder="Embroidered peasant blouse"></label>
 <div class="grid2">
-<label>Brand<input id="fBrand" placeholder="Anine Bing"></label>
+<label>Brand<input id="fBrand" placeholder="Free People"></label>
 <label>Size<input id="fSize" list="sizeList" placeholder="M, 8.5, EU 38"></label>
 <label>Category<select id="fCat"></select></label>
 <label>Condition<select id="fCond"><option>New with tags</option><option>Like new</option><option>Good pre-owned</option><option>Well loved</option></select></label>
@@ -219,7 +271,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 </div>
 <datalist id="sizeList"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XS Petite</option><option>S Petite</option><option>One size</option></datalist>
 <label>Color (optional)</label><div class="dots" id="fColor"></div>
-<label>Details for the deck, one per line<textarea id="fDesc" placeholder="White with desert road graphic&#10;Lightweight 100% cotton&#10;Boxy, slightly cropped fit"></textarea></label>
+<label>Details for the deck, one per line<textarea id="fDesc" placeholder="Soft cotton, hand-stitched flowers&#10;Flowy, runs a little roomy&#10;No flaws"></textarea></label>
 <label>Original product link (optional)<input id="fLink" type="url" placeholder="https://"></label>
 <label>Where it's listed</label>
 <div class="plats" id="fPlats"></div>
@@ -418,7 +470,9 @@ function renderItems(){renderSugg();
   $('fSizes').innerHTML=sizes.map(s=>`<button class="chip" data-size="${esc(s)}" aria-pressed="${f.sizes.has(s)}">${esc(s)}</button>`).join('')||'<span class="note">No sizes yet</span>';
   $('fColors').innerHTML=COLORS.map(([n,c])=>`<button class="dot" style="background:${c}" data-color="${n}" aria-pressed="${f.colors.has(n)}" aria-label="${n}" title="${n}"></button>`).join('');
   $('fTiers').innerHTML=[['Low',`under $${S.set.t1}`],['Mid',`$${S.set.t1}–${S.set.t2}`],['High',`$${S.set.t2}+`]].map(([t,l])=>`<button class="chip" data-tier="${t}" aria-pressed="${f.tiers.has(t)}">${t} · ${esc(l)}</button>`).join('');
-  const rows=visible();
+  const rows=visible();const gal=view==='gallery';$('list').classList.toggle('gallery',gal);$('vList').setAttribute('aria-pressed',!gal);$('vGal').setAttribute('aria-pressed',gal);
+  if(gal&&rows.length){$('list').innerHTML=rows.map(i=>{const sold=DONE.includes(i.status);return `<button class="gcard" data-id="${esc(i.id)}"><span class="arch">${imgTag(i.photos[0])}${sold?'<span class="soldtag">Sold</span>':''}</span><span class="gt">${esc(i.title||'Untitled')}</span><span class="gm"><span class="gp">${money(num(sold?i.soldPrice:i.price))}</span><span class="badge b-${esc(String(i.status).replace(/ /g,'-'))}">${esc(i.status)}</span></span></button>`}).join('')}
+  else
   $('list').innerHTML=rows.length?rows.map(i=>{const ds=i.status==='Available'?daysSince(i.listedAt):null;const p=profit(i);
     return `<button class="item" data-id="${esc(i.id)}">${imgTag(i.photos[0])}
     <div><h3>${esc(i.title||'Untitled')}</h3><div class="meta">${esc([i.brand,i.size&&('Size '+i.size),i.cat].filter(Boolean).join(' · '))}</div>
@@ -454,7 +508,7 @@ function openSheet(item){S.editing=item?item.id:null;$('fHead').textContent=item
   document.querySelectorAll('#fPlats input').forEach(c=>c.checked=(it.plats||[]).includes(c.value));
   S.draftPhotos=[...(it.photos||[])];S.draftColor=it.color||'';
   $('fDel').hidden=!item;$('fDel').textContent='Delete';$('fDel').dataset.arm='';
-  syncForm();renderPhotos();renderColorPick();$('sheet').classList.add('open')}
+  syncForm();renderPhotos();renderColorPick();$('sheet').classList.add('open');$('sheet').querySelector('.panel').scrollTop=0}
 function syncForm(){const st=$('fStatus').value;$('fBuyerBox').hidden=!['On hold',...DONE].includes(st);$('fSoldBox').hidden=!DONE.includes(st);
   const p=profit({soldPrice:$('fSoldP').value,paid:$('fPaid').value,fees:$('fFees').value});const pr=num($('fPrice').value),pd=num($('fPaid').value);
   $('fProfit').innerHTML=DONE.includes(st)&&p!=null?`Profit on this piece: <b>${money(p)}</b>`:(pr!=null&&pd!=null?`If it sells at asking: <b>${money(pr-pd)}</b> before fees`:'')}
@@ -482,7 +536,10 @@ function closeAll(){document.querySelectorAll('.sheet').forEach(s=>s.classList.r
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',closeAll));
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)closeAll()}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
-$('list').addEventListener('click',e=>{const b=e.target.closest('.item');if(b)openSheet(byId(b.dataset.id))});
+$('list').addEventListener('click',e=>{const b=e.target.closest('.item,.gcard');if(b)openSheet(byId(b.dataset.id))});
+let view='list';try{view=localStorage.getItem('casita-view')||'list'}catch(e){}
+const setView=v=>{view=v;try{localStorage.setItem('casita-view',v)}catch(e){}renderItems()};
+$('vList').addEventListener('click',()=>setView('list'));$('vGal').addEventListener('click',()=>setView('gallery'));
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){S.filter=b.dataset.f;renderItems()}});
 $('q').addEventListener('input',e=>{S.q=e.target.value;renderItems()});
 
@@ -495,7 +552,7 @@ function renderOutfits(){$('olist').innerHTML=S.outfits.length?S.outfits.map(o=>
   <span class="badge b-${st}">${st}${st==='Incomplete'&&nSold?` · ${nSold} sold separately`:''}</span></div><div class="price">${money(num(o.price))}</div></div></button>`}).join(''):'<div class="empty">No outfits yet. Tap + to group a few pieces.</div>';hydrate($('olist'))}
 function openOutfit(o,preIds){S.oEditing=o?o.id:null;$('oHead').textContent=o?'Edit outfit':'New outfit';$('oName').value=o?.name||'';S.oDraft=new Set(o?o.itemIds:(preIds||[]));
   $('oPrice').value=o?.price||'';$('oDel').hidden=!o;$('oDel').textContent='Delete outfit';$('oDel').dataset.arm='';$('oSellBox').hidden=!(o&&outfitOk(o));$('oBuyer').value='';$('oPay').value='';
-  if(!o&&S.oDraft.size)$('oPrice').value=Math.round(sumOf([...S.oDraft])*.9);renderOPick();$('osheet').classList.add('open')}
+  if(!o&&S.oDraft.size)$('oPrice').value=Math.round(sumOf([...S.oDraft])*.9);renderOPick();$('osheet').classList.add('open');$('osheet').querySelector('.panel').scrollTop=0}
 function renderOPick(){const cand=S.items.filter(i=>['Available','On hold','To list'].includes(i.status)||S.oDraft.has(i.id));
   $('oPick').innerHTML=cand.map(i=>`<label><input type="checkbox" data-id="${esc(i.id)}" ${S.oDraft.has(i.id)?'checked':''}>${i.photos[0]?imgTag(i.photos[0]):''}<span>${esc(i.title)} <span class="note">· ${esc(i.size||'')} · ${money(num(i.price))}${DONE.includes(i.status)?' · sold':''}</span></span></label>`).join('')||'<p class="note">No available pieces.</p>';hydrate($('oPick'));
   const sum=sumOf([...S.oDraft]),p=num($('oPrice').value);$('oSum').textContent=S.oDraft.size?`Separately: ${money(sum)}${p!=null&&p<sum?` · buyer saves ${money(sum-p)} (${Math.round((1-p/sum)*100)}%)`:''}`:'Pick two or more pieces.'}
