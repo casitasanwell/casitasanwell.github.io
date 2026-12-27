@@ -7,13 +7,17 @@ A phone-first inventory catalog for a small resale shop: track pieces, prices an
 - **index.html** holds the whole app: screens, styles and logic in one file. No build step.
 - **GitHub Pages** serves it from the `main` branch, repository root.
 - **manifest.webmanifest** and **icons/** let it be added to an iPhone or Android home screen like an app.
-- **Data (current version):** saved in the browser on the device you use (IndexedDB). Use "Back up everything" regularly.
-- **Data (next version):** moving to Supabase, so items sync between phone and laptop behind a login. Only the public (anon/publishable) key will ever live in this code. The secret / service_role key must never be committed.
+- **Data:** stored in Supabase (items, outfits, settings tables plus a private `photos` bucket), synced between devices behind an email + password login. Each account sees only its own rows and photos (Row Level Security; see `supabase/setup.sql`).
+- **Offline:** changes save on the device first and sync when there's a connection. A line under the title shows sync status.
+- **Keys:** only the public (publishable) key lives in this code. The secret / service_role key must never be committed.
+- **Keep-alive:** `.github/workflows/keep-alive.yml` pings the database every three days so the free project isn't paused.
+- **Backups:** "Back up everything" saves a file with all items and photos to the device. "Restore" loads one back into the signed-in account.
 
 ## Libraries (loaded from cdnjs)
 
 - jsPDF 2.5.1 — builds the PDF deck
 - JSZip 3.10.1 — bundles square listing photos
+- supabase-js 2.120.0 (jsDelivr) — sign-in, data and photo storage
 
 ## Before changing anything
 
