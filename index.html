@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Casita">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f3ece2">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Casita Sanwell Catalog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Instrument+Sans:wght@400;500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, unhurried, personal — her studio, not an office tool
+   IDEA: a linen-bound shop ledger with a jewelry-box lining
+   PICTURE: the item list itself, photo-first cards; slides preview as a filmstrip
+   COLOUR and TYPE: sand/cream ground, taupe ink, turquoise-stone accent; Cormorant Garamond + Jost
+   LAYOUT: one phone column, bottom tab bar, sheets slide up for add/edit */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3ece2,#1f1a16);--card:light-dark(#fffaf3,#2a241f);--line:light-dark(#e2d6c6,#3d352e);
+--ink:light-dark(#3f352d,#efe6da);--mut:light-dark(#7d6e60,#b3a493);--acc:light-dark(#2c7a74,#6cc2b9);
+--accbg:light-dark(#dcefeb,#1f3a37);--hold:light-dark(#9a6820,#e0b066);--sold:light-dark(#8a4b5a,#e39aab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif;overflow-x:clip;padding-bottom:90px}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05}
+header{padding:calc(22px + env(safe-area-inset-top)) max(5vw,16px) 6px;display:flex;align-items:center;gap:12px}
+header h1{margin:0;font-size:34px}
+header svg{flex:none}
+.proto{margin:0 max(5vw,16px);font-size:13px;color:var(--mut)}
+main{max-width:760px;margin:0 auto;padding:0 max(4vw,14px)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-family:"Cormorant Garamond",serif;font-size:28px;line-height:1.1;white-space:nowrap}
+.stat span{font-size:13px;color:var(--mut)}
+.sugg{background:var(--accbg);border-radius:16px;padding:14px 16px;margin:12px 0}
+.sugg p{margin:0 0 10px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.wrapchips{flex-wrap:wrap;overflow:visible}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;font:inherit;font-size:15px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
+textarea{min-height:96px;resize:vertical}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.bar{display:flex;gap:8px;margin:4px 0 10px}
+.bar input{flex:1}
+.fpanel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 14px 14px;margin-bottom:10px}
+.fpanel h4{margin:10px 0 6px;font-size:14px;font-weight:500;color:var(--mut)}
+.dots{display:flex;gap:8px;flex-wrap:wrap}
+.dot{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);cursor:pointer;padding:0;position:relative}
+.dot[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}
+.list{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.item img,.ph{width:76px;height:76px;border-radius:12px;object-fit:cover;background:linear-gradient(135deg,#e6dacb,#cdbba6)}
+.item h3{margin:0;font-size:17px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta{font-size:14px;color:var(--mut)}
+.price{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;white-space:nowrap;text-align:right}
+.badge{display:inline-block;font-size:12.5px;font-weight:500;border-radius:99px;padding:2px 9px;margin-top:3px;background:var(--line);color:var(--ink)}
+.b-Available,.b-Complete{background:var(--accbg);color:var(--acc)}.b-On-hold,.b-Incomplete{color:var(--hold);background:color-mix(in srgb,var(--hold) 16%,transparent)}
+.b-Sold,.b-Picked-up,.b-Shipped{color:var(--sold);background:color-mix(in srgb,var(--sold) 14%,transparent)}
+.stale{color:var(--hold);font-size:13px}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+.fab{position:fixed;right:max(5vw,18px);bottom:100px;width:60px;height:60px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:32px;line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:3}
+nav button{border:0;background:none;font:inherit;font-size:15px;color:var(--mut);min-height:62px;cursor:pointer}
+nav button[aria-current=true]{color:var(--ink);font-weight:600}
+.btn{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:500;min-height:46px;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.acc{background:var(--acc);color:#fff}
+.btn.warn{background:none;color:var(--sold);border:1px solid currentColor}
+.btn.sm{min-height:40px;padding:8px 14px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sheet{position:fixed;inset:0;background:rgba(30,22,16,.45);display:none;align-items:flex-end;justify-content:center;z-index:5}
+.sheet.open{display:flex}
+.panel{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:18px max(4vw,16px) 28px}
+.panel h2{font-size:30px;margin:4px 0 12px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+label{display:block;font-size:14px;color:var(--mut);margin:10px 0 0}
+label>input,label>select,label>textarea{margin-top:4px}
+.photos{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+.photos figure{margin:0;position:relative}
+.photos img{width:92px;height:92px;object-fit:cover;border-radius:12px;display:block}
+.photos figure button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;cursor:pointer}
+.addph{width:92px;height:92px;border:1.5px dashed var(--line);border-radius:12px;display:grid;place-items:center;color:var(--mut);font-size:14px;cursor:pointer;text-align:center}
+.plats{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.plats label{margin:0}
+.plats input{position:absolute;opacity:0;width:1px;height:1px}
+.plats span{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:8px 14px;color:var(--ink);background:var(--card);cursor:pointer}
+.plats input:checked+span{background:var(--accbg);border-color:var(--acc);color:var(--acc)}
+.plats input:focus-visible+span{outline:2px solid var(--acc)}
+.profit{margin-top:12px;font-size:15px}
+.profit b{font-family:"Cormorant Garamond",serif;font-size:24px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin:14px 0}
+.seg button{border:0;background:none;font:inherit;min-height:42px;border-radius:9px;color:var(--mut);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:500}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 12px}
+.strip img{flex:none;width:min(88%,560px);aspect-ratio:16/9;border-radius:10px;scroll-snap-align:center;box-shadow:0 4px 14px rgba(0,0,0,.12);background:#f6f2ea}
+.pick{display:grid;gap:6px;margin:8px 0 14px}
+.pick label{display:flex;gap:10px;align-items:center;margin:0;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:46px}
+.pick input[type=checkbox]{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--acc)}
+.pick img{width:40px;height:40px;border-radius:8px;object-fit:cover;flex:none}
+.note{font-size:13px;color:var(--mut)}
+.ocard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.othumbs{display:flex;gap:6px;margin-bottom:8px}
+.othumbs img,.othumbs .ph{width:64px;height:64px;border-radius:10px;object-fit:cover}
+details{margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}
+.mdbanner{background:color-mix(in srgb,var(--hold) 16%,transparent);border-radius:12px;padding:10px 14px;margin:10px 0;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;max-width:90vw}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="20" cy="20" r="7"/><path d="M20 4v6M20 30v6M4 20h6M30 20h6M8.7 8.7l4.2 4.2M27.1 27.1l4.2 4.2M8.7 31.3l4.2-4.2M27.1 12.9l4.2-4.2"/></g><circle cx="20" cy="20" r="2.4" fill="#2c7a74"/></svg>
+<h1>Casita Sanwell</h1>
+</header>
+<p class="proto">Preview version · items save on this device only · sample items are made up</p>
+
+<main id="vItems">
+<div id="sugg"></div>
+<div class="stats" id="stats"></div>
+<div class="bar"><input id="q" type="search" placeholder="Search brand, title, size" aria-label="Search items"><button class="btn alt sm" id="fToggle" aria-expanded="false">Filter &amp; sort</button></div>
+<div class="fpanel" id="fpanel" hidden>
+<h4>Sort</h4><div class="chips wrapchips" id="fSort"></div>
+<h4>Size</h4><div class="chips wrapchips" id="fSizes"></div>
+<h4>Color</h4><div class="dots" id="fColors"></div>
+<h4>Price tier</h4><div class="chips wrapchips" id="fTiers"></div>
+<div class="row" style="margin-top:12px"><button class="btn alt sm" id="fClear">Clear filters</button></div>
+</div>
+<div class="chips" id="filters"></div>
+<div class="list" id="list"></div>
+<div class="row" style="margin:22px 0 4px;justify-content:center">
+<button class="btn alt" id="backup">Back up everything</button>
+<label class="btn alt" style="margin:0;color:var(--ink)">Restore<input type="file" id="restore" accept=".json,application/json" hidden></label>
+</div>
+<p class="note" style="text-align:center" id="lastBk"></p>
+<details><summary>Settings</summary>
+<div class="grid2">
+<label>"Not moving" after (days)<input id="sStale" inputmode="numeric"></label>
+<label>Markdown suggestion (%)<input id="sPct" inputmode="numeric"></label>
+<label>Suggest when at least (pieces)<input id="sMin" inputmode="numeric"></label>
+<div></div>
+<label>Low tier under ($)<input id="sT1" inputmode="numeric"></label>
+<label>High tier from ($)<input id="sT2" inputmode="numeric"></label>
+</div><p class="note">Tiers are worked out from the asking price, so they stay right when prices change.</p>
+</details>
+</main>
+
+<main id="vOut" hidden>
+<p class="note" style="margin-top:14px">Group pieces into a look and sell them together for a little less. When any piece sells on its own, the outfit is marked incomplete and leaves future decks.</p>
+<div class="list" id="olist"></div>
+</main>
+
+<main id="vDeck" hidden>
+<div class="seg" role="group" aria-label="Deck style">
+<button id="mR" aria-pressed="true">Rummage (Slack)</button>
+<button id="mS" aria-pressed="false">Casita Sanwell shop</button>
+</div>
+<div id="mdBox"></div>
+<label>Deck title<input id="dTitle"></label>
+<label>Line under the title<input id="dSub"></label>
+<label style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input type="checkbox" id="dSold" style="width:22px;height:22px;min-height:0;accent-color:var(--acc)"> Include sold pieces with a SOLD stamp</label>
+<details id="promoBox"><summary>Section notes (deals per section)</summary><div id="promos"></div></details>
+<h2 style="font-size:24px;margin:18px 0 4px">Preview</h2>
+<p class="note" id="dCount"></p>
+<div class="strip" id="strip"></div>
+<div class="row">
+<button class="btn acc" id="dPdf">Download deck (PDF)</button>
+<button class="btn alt" id="dSq">Square listing photos</button>
+</div>
+<p class="note" id="dlNote"></p>
+<h2 style="font-size:24px;margin:18px 0 4px">In this deck</h2>
+<div class="pick" id="pick"></div>
+</main>
+
+<button class="fab" id="add" aria-label="Add">+</button>
+<nav><button id="tItems" aria-current="true">Items</button><button id="tOut">Outfits</button><button id="tDeck">Make a deck</button></nav>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="fHead">
+<div class="panel">
+<div class="row" style="justify-content:space-between"><h2 id="fHead">New item</h2><button class="btn alt sm" data-close>Close</button></div>
+<label>Photos (up to 3, first one is the big one)</label>
+<div class="photos" id="fPhotos"></div>
+<input type="file" id="fFile" accept="image/*" multiple hidden>
+<label>Title<input id="fTitle" placeholder="Harper Desert Road Tee"></label>
+<div class="grid2">
+<label>Brand<input id="fBrand" placeholder="Anine Bing"></label>
+<label>Size<input id="fSize" list="sizeList" placeholder="M, 8.5, EU 38"></label>
+<label>Category<select id="fCat"></select></label>
+<label>Condition<select id="fCond"><option>New with tags</option><option>Like new</option><option>Good pre-owned</option><option>Well loved</option></select></label>
+<label>I paid ($)<input id="fPaid" inputmode="decimal"></label>
+<label>Asking price ($)<input id="fPrice" inputmode="decimal"></label>
+</div>
+<datalist id="sizeList"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XS Petite</option><option>S Petite</option><option>One size</option></datalist>
+<label>Color (optional)</label><div class="dots" id="fColor"></div>
+<label>Details for the deck, one per line<textarea id="fDesc" placeholder="White with desert road graphic&#10;Lightweight 100% cotton&#10;Boxy, slightly cropped fit"></textarea></label>
+<label>Original product link (optional)<input id="fLink" type="url" placeholder="https://"></label>
+<label>Where it's listed</label>
+<div class="plats" id="fPlats"></div>
+<label>Status<select id="fStatus"></select></label>
+<div id="fBuyerBox"><label>Buyer<input id="fBuyer" placeholder="Who claimed it"></label></div>
+<div id="fSoldBox" class="grid2">
+<label>Sold for ($)<input id="fSoldP" inputmode="decimal"></label>
+<label>Paid by<select id="fPay"><option></option><option>Venmo</option><option>Zelle</option><option>Cash</option><option>Poshmark</option><option>eBay</option></select></label>
+<label>Fees / shipping ($)<input id="fFees" inputmode="decimal" placeholder="0"></label>
+</div>
+<div class="profit" id="fProfit"></div>
+<div class="row" style="margin-top:18px;justify-content:space-between">
+<button class="btn warn" id="fDel">Delete</button>
+<button class="btn acc" id="fSave">Save item</button>
+</div>
+</div>
+</div>
+
+<div class="sheet" id="osheet" role="dialog" aria-modal="true" aria-labelledby="oHead">
+<div class="panel">
+<div class="row" style="justify-content:space-between"><h2 id="oHead">New outfit</h2><button class="btn alt sm" data-close>Close</button></div>
+<label>Outfit name<input id="oName" placeholder="Desert weekend"></label>
+<label>Pieces</label><div class="pick" id="oPick"></div>
+<label>Bundle price ($)<input id="oPrice" inputmode="decimal"></label>
+<p class="note" id="oSum"></p>
+<div id="oSellBox" style="border-top:1px solid var(--line);margin-top:14px;padding-top:6px">
+<div class="grid2"><label>Buyer<input id="oBuyer"></label><label>Paid by<select id="oPay"><option></option><option>Venmo</option><option>Zelle</option><option>Cash</option><option>Poshmark</option><option>eBay</option></select></label></div>
+<button class="btn alt" id="oSell" style="margin-top:10px;width:100%">Mark whole outfit sold</button>
+<p class="note">Marks every piece sold and splits the bundle price across them by asking price.</p>
+</div>
+<div class="row" style="margin-top:18px;justify-content:space-between">
+<button class="btn warn" id="oDel">Delete outfit</button>
+<button class="btn acc" id="oSave">Save outfit</button>
+</div>
+</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STATUSES=['To list','Available','On hold','Sold','Picked up','Shipped'];
+const DONE=['Sold','Picked up','Shipped'];
+const PLATS=['Rummage','Poshmark','eBay','Other'];
+const CATS=['Clothing','Shoes','Bags & Accessories','Home Décor','Books','Other'];
+const COLORS=[['Black','#1f1d1b'],['White','#fbfaf7'],['Cream','#efe4cf'],['Tan','#c9a27a'],['Brown','#6b4630'],['Red','#b8322a'],['Pink','#e6a3b4'],['Orange','#e08a3c'],['Green','#5f7a4c'],['Blue','#3f6aa0'],['Grey','#9a9690'],['Print','conic-gradient(#b8322a,#e08a3c,#e6d46a,#5f7a4c,#3f6aa0,#b8322a)']];
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+const shiftDate=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
+const prettyDate=()=>new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const num=v=>{const n=parseFloat(String(v??'').replace(/[^0-9.]/g,''));return isFinite(n)?n:null};
+const money=n=>n==null?'—':'$'+(Math.round(n*100)/100).toLocaleString('en-US',{maximumFractionDigits:2});
+const profit=i=>{const s=num(i.soldPrice);if(s==null)return null;return s-(num(i.paid)||0)-(num(i.fees)||0)};
+const daysSince=d=>{if(!d)return null;const [y,m,dd]=d.split('-').map(Number);return Math.floor((new Date()-new Date(y,m-1,dd))/864e5)};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const normSize=s=>{const t=String(s||'').trim().toUpperCase();return({SMALL:'S',MEDIUM:'M',LARGE:'L','X-LARGE':'XL','EXTRA LARGE':'XL','X-SMALL':'XS','EXTRA SMALL':'XS'})[t]||t};
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
+
+// ---------- state ----------
+const S={items:[],outfits:[],set:{stale:30,pct:20,min:3,t1:25,t2:75,lastBackup:null},
+ filter:'All',q:'',f:{sort:'Newest',sizes:new Set(),colors:new Set(),tiers:new Set(),staleOnly:false},dismissed:new Set(),
+ editing:null,draftPhotos:[],draftColor:'',oEditing:null,oDraft:new Set(),
+ deck:{mode:'rummage',titleR:'Rummage Sale',subR:'Message me on Slack to claim · pickup at the office · Venmo, Zelle or cash',titleS:'Casita Sanwell',subS:'Pre-loved pieces, hand-picked',showSold:true,skip:new Set(),promos:{},md:null}};
+const byId=id=>S.items.find(i=>i.id===id);
+
+let dbp=null;
+function idb(){if(dbp)return dbp;dbp=new Promise((res,rej)=>{try{const r=indexedDB.open('casita-proto2',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});return dbp}
+async function kvGet(k){try{const db=await idb();return await new Promise(r=>{const q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result??null);q.onerror=()=>r(null)})}catch(e){return null}}
+function snapshot(){const d=S.deck;return{v:2,items:S.items,outfits:S.outfits,set:S.set,deck:{titleR:d.titleR,subR:d.subR,titleS:d.titleS,subS:d.subS,promos:d.promos}}}
+async function persist(){try{const db=await idb();db.transaction('kv','readwrite').objectStore('kv').put(snapshot(),'state')}catch(e){}}
+const CATMAP={Clothes:'Clothing',Accessories:'Bags & Accessories',Home:'Home Décor'};
+function adopt(st){if(Array.isArray(st))st={items:st};S.items=(st.items||[]).map(i=>({plats:[],photos:[],...i,cat:CATMAP[i.cat]||i.cat||'Other'}));S.outfits=st.outfits||[];Object.assign(S.set,st.set||{});if(st.deck)Object.assign(S.deck,st.deck)}
+
+function swatch(h1,h2){const c=document.createElement('canvas');c.width=600;c.height=760;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,600,760);g.addColorStop(0,h1);g.addColorStop(1,h2);x.fillStyle=g;x.fillRect(0,0,600,760);x.fillStyle='rgba(255,255,255,.6)';x.font='500 30px Jost, sans-serif';x.textAlign='center';x.fillText('sample photo',300,720);return c.toDataURL('image/jpeg',.8)}
+function samples(){const a=uid(),b=uid(),c=uid();S.outfits=[{id:uid(),name:'Desert weekend',itemIds:[a,b],price:'70'}];return[
+{id:a,title:'Embroidered Peasant Blouse',brand:'Free People',size:'S',cat:'Clothing',cond:'Like new',color:'Cream',paid:'14',price:'38',plats:['Rummage','Poshmark'],status:'Available',listedAt:shiftDate(-5),desc:'Soft cotton with hand-stitched flowers\nFlowy, runs a little roomy',link:'',photos:[swatch('#efe3d3','#c9a98a'),swatch('#e9dccb','#bfa084')]},
+{id:b,title:'Leather Harness Boots',brand:'Frye',size:'8',cat:'Shoes',cond:'Good pre-owned',color:'Brown',paid:'40',price:'45',plats:['Rummage'],status:'Available',listedAt:shiftDate(-38),desc:'Cognac leather, resoled last year\nLight wear on the toes',link:'',photos:[swatch('#c89f78','#6e4a32'),swatch('#b88c66','#5e3e2a'),swatch('#a77b56','#4f3322')]},
+{id:c,title:'Tiered Maxi Skirt',brand:'Anthropologie',size:'M',cat:'Clothing',cond:'Good pre-owned',color:'Print',paid:'10',price:'32',plats:['Poshmark'],status:'On hold',buyer:'Dana',listedAt:shiftDate(-41),desc:'Rust and cream paisley\nElastic waist, fully lined',link:'',photos:[swatch('#d9b79a','#9c5f43')]},
+{id:uid(),title:'Faux-Leather Straight-Leg Pants',brand:'Meshki',size:'M',cat:'Clothing',cond:'Like new',color:'Black',paid:'12',price:'25',plats:['Rummage'],status:'Available',listedAt:shiftDate(-33),desc:'Black leather-look finish\nBelt loops and back welt detail',link:'',photos:[swatch('#4a4642','#1f1d1b')]},
+{id:uid(),title:'Black Strappy Heeled Sandals',brand:'',size:'7',cat:'Shoes',cond:'Good pre-owned',color:'Black',paid:'5',price:'15',plats:['Rummage'],status:'Available',listedAt:shiftDate(-35),desc:'Square toes and ankle buckles\nFlared heels',link:'',photos:[swatch('#5a5550','#262321')]},
+{id:uid(),title:'Cropped Denim Jacket',brand:'Madewell',size:'M',cat:'Clothing',cond:'Like new',color:'Blue',paid:'12',price:'38',plats:['Rummage'],status:'Picked up',buyer:'Priya',soldPrice:'35',pay:'Venmo',listedAt:shiftDate(-14),desc:'Classic mid-wash, barely worn',link:'',photos:[swatch('#a9bccb','#4f6a82')]},
+{id:uid(),title:'Hardcover Novels, Set of 3',brand:'',size:'',cat:'Books',cond:'Good pre-owned',color:'',paid:'6',price:'18',plats:[],status:'To list',desc:'',link:'',photos:[]}]}
+
+// ---------- items view ----------
+const tier=i=>{const p=num(i.price);if(p==null)return null;return p<S.set.t1?'Low':p<S.set.t2?'Mid':'High'};
+const isStale=i=>i.status==='Available'&&(daysSince(i.listedAt)??0)>=S.set.stale;
+const outfitOk=o=>o.itemIds.length>1&&o.itemIds.every(id=>{const i=byId(id);return i&&!DONE.includes(i.status)});
+function statusMatch(i,f){return f==='All'||(f==='Sold'?DONE.includes(i.status):i.status===f)}
+function visible(){const q=S.q.toLowerCase(),f=S.f;let r=S.items.filter(i=>statusMatch(i,S.filter))
+  .filter(i=>!q||[i.title,i.brand,i.size,i.cat,i.color].join(' ').toLowerCase().includes(q))
+  .filter(i=>!f.sizes.size||f.sizes.has(normSize(i.size))).filter(i=>!f.colors.size||f.colors.has(i.color))
+  .filter(i=>!f.tiers.size||f.tiers.has(tier(i))).filter(i=>!f.staleOnly||isStale(i));
+  const ld=i=>i.listedAt||'9999';
+  if(f.sort==='Oldest listed')r=[...r].sort((a,b)=>ld(a)<ld(b)?-1:ld(a)>ld(b)?1:0);
+  if(f.sort==='Price: high')r=[...r].sort((a,b)=>(num(b.price)||0)-(num(a.price)||0));
+  if(f.sort==='Price: low')r=[...r].sort((a,b)=>(num(a.price)||0)-(num(b.price)||0));
+  return r}
+function renderSugg(){const out=[];const stale=S.items.filter(isStale);
+  if(stale.length>=S.set.min&&!S.dismissed.has('md'))out.push(`<div class="sugg"><p><b>${stale.length} pieces</b> have been listed ${S.set.stale}+ days. Try ${S.set.pct}% off to get them moving?</p><div class="row"><button class="btn acc sm" data-s="md">Make a markdown deck</button><button class="btn alt sm" data-s="show">Show them</button><button class="btn alt sm" data-s="x-md">Not now</button></div></div>`);
+  const inOut=new Set(S.outfits.flatMap(o=>o.itemIds));const groups={};
+  S.items.filter(i=>i.status==='Available'&&i.color&&i.color!=='Print'&&!inOut.has(i.id)).forEach(i=>(groups[i.color]=groups[i.color]||[]).push(i));
+  const g=Object.entries(groups).find(([,v])=>new Set(v.map(i=>i.cat)).size>1);
+  if(g&&!S.dismissed.has('of-'+g[0])){const pcs=g[1].slice(0,3);out.push(`<div class="sugg"><p>These ${esc(g[0].toLowerCase())} pieces could work as an outfit: ${pcs.map(i=>esc(i.title)).join(', ')}.</p><div class="row"><button class="btn acc sm" data-s="of" data-ids="${esc(pcs.map(i=>i.id).join(','))}">Make an outfit</button><button class="btn alt sm" data-s="x-of-${esc(g[0])}">Not now</button></div></div>`)}
+  $('sugg').innerHTML=out.join('')}
+const FILTERS=['All','To list','Available','On hold','Sold'];
+function renderItems(){renderSugg();
+  const active=S.items.filter(i=>['To list','Available','On hold'].includes(i.status));
+  const listedVal=S.items.filter(i=>['Available','On hold'].includes(i.status)).reduce((a,i)=>a+(num(i.price)||0),0);
+  const prof=S.items.reduce((a,i)=>a+(profit(i)||0),0);
+  $('stats').innerHTML=`<div class="stat"><b>${active.length}</b><span>active pieces</span></div><div class="stat"><b>${money(listedVal)}</b><span>listed value</span></div><div class="stat"><b>${money(prof)}</b><span>profit so far</span></div>`;
+  $('filters').innerHTML=FILTERS.map(f=>`<button class="chip" data-f="${esc(f)}" aria-pressed="${S.filter===f}">${esc(f)} · ${S.items.filter(i=>statusMatch(i,f)).length}</button>`).join('');
+  const f=S.f,nf=f.sizes.size+f.colors.size+f.tiers.size+(f.staleOnly?1:0)+(f.sort!=='Newest'?1:0);
+  $('fToggle').textContent=nf?`Filter & sort · ${nf}`:'Filter & sort';
+  $('fSort').innerHTML=['Newest','Oldest listed','Price: high','Price: low'].map(s=>`<button class="chip" data-sort="${esc(s)}" aria-pressed="${f.sort===s}">${esc(s)}</button>`).join('')+`<button class="chip" data-stale aria-pressed="${f.staleOnly}">Not moving (${S.set.stale}+ days)</button>`;
+  const sizes=[...new Set(S.items.map(i=>normSize(i.size)).filter(Boolean))].sort();
+  $('fSizes').innerHTML=sizes.map(s=>`<button class="chip" data-size="${esc(s)}" aria-pressed="${f.sizes.has(s)}">${esc(s)}</button>`).join('')||'<span class="note">No sizes yet</span>';
+  $('fColors').innerHTML=COLORS.map(([n,c])=>`<button class="dot" style="background:${c}" data-color="${n}" aria-pressed="${f.colors.has(n)}" aria-label="${n}" title="${n}"></button>`).join('');
+  $('fTiers').innerHTML=[['Low',`under $${S.set.t1}`],['Mid',`$${S.set.t1}–${S.set.t2}`],['High',`$${S.set.t2}+`]].map(([t,l])=>`<button class="chip" data-tier="${t}" aria-pressed="${f.tiers.has(t)}">${t} · ${esc(l)}</button>`).join('');
+  const rows=visible();
+  $('list').innerHTML=rows.length?rows.map(i=>{const ds=i.status==='Available'?daysSince(i.listedAt):null;const p=profit(i);
+    return `<button class="item" data-id="${esc(i.id)}">${i.photos[0]?`<img src="${esc(i.photos[0])}" alt="">`:'<div class="ph"></div>'}
+    <div><h3>${esc(i.title||'Untitled')}</h3><div class="meta">${esc([i.brand,i.size&&('Size '+i.size),i.cat].filter(Boolean).join(' · '))}</div>
+    <span class="badge b-${esc(i.status.replace(/ /g,'-'))}">${esc(i.status)}${i.buyer&&i.status!=='Available'&&i.status!=='To list'?' · '+esc(i.buyer):''}</span>
+    ${ds!=null&&ds>=S.set.stale?` <span class="stale">listed ${ds} days</span>`:''}</div>
+    <div class="price">${DONE.includes(i.status)?money(num(i.soldPrice)):money(num(i.price))}${p!=null?`<div class="meta" style="font-family:Jost;font-size:13px">${p>=0?'+':''}${money(p)}</div>`:''}</div></button>`}).join('')
+    :`<div class="empty">${S.items.length?'Nothing matches these filters.':'No items yet. Tap + to add your first piece.'}</div>`;
+  const lb=S.set.lastBackup,d=lb?daysSince(lb):null;
+  $('lastBk').textContent=lb?`Last backed up ${new Date(lb+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}${d?` (${d} day${d===1?'':'s'} ago)`:' (today)'}`:'Last backed up: never';
+  ['Stale','Pct','Min','T1','T2'].forEach(k=>{const el=$('s'+k);if(document.activeElement!==el)el.value=S.set[{Stale:'stale',Pct:'pct',Min:'min',T1:'t1',T2:'t2'}[k]]});
+}
+$('fToggle').addEventListener('click',()=>{const p=$('fpanel');p.hidden=!p.hidden;$('fToggle').setAttribute('aria-expanded',!p.hidden)});
+$('fpanel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=S.f;const tg=(set,v)=>set.has(v)?set.delete(v):set.add(v);
+  if(b.dataset.sort)f.sort=b.dataset.sort;else if('stale' in b.dataset)f.staleOnly=!f.staleOnly;else if(b.dataset.size)tg(f.sizes,b.dataset.size);else if(b.dataset.color)tg(f.colors,b.dataset.color);else if(b.dataset.tier)tg(f.tiers,b.dataset.tier);
+  else if(b.id==='fClear'){f.sizes.clear();f.colors.clear();f.tiers.clear();f.staleOnly=false;f.sort='Newest'}renderItems()});
+$('sugg').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=b.dataset.s;
+  if(s.startsWith('x-')){S.dismissed.add(s.slice(2));renderItems();return}
+  if(s==='show'){S.f.staleOnly=true;S.f.sort='Oldest listed';S.filter='All';$('fpanel').hidden=false;renderItems();return}
+  if(s==='md'){const ids=new Set(S.items.filter(isStale).map(i=>i.id));S.deck.md={pct:S.set.pct,ids};S.deck.mode='rummage';S.deck.skip=new Set([...S.items.map(i=>i.id),...S.outfits.map(o=>o.id)].filter(id=>!ids.has(id)));tab('deck');return}
+  if(s==='of')openOutfit(null,b.dataset.ids.split(','))});
+['Stale','Pct','Min','T1','T2'].forEach(k=>$('s'+k).addEventListener('change',e=>{const v=num(e.target.value);if(v!=null){S.set[{Stale:'stale',Pct:'pct',Min:'min',T1:'t1',T2:'t2'}[k]]=v;persist()}renderItems()}));
+
+// ---------- item sheet ----------
+$('fCat').innerHTML=CATS.map(c=>`<option>${esc(c)}</option>`).join('');
+$('fStatus').innerHTML=STATUSES.map(s=>`<option>${s}</option>`).join('');
+$('fPlats').innerHTML=PLATS.map(p=>`<label><input type="checkbox" value="${p}"><span>${p}</span></label>`).join('');
+const KEY={Title:'title',Brand:'brand',Size:'size',Cat:'cat',Cond:'cond',Paid:'paid',Price:'price',Status:'status',Buyer:'buyer',SoldP:'soldPrice',Pay:'pay',Fees:'fees',Desc:'desc',Link:'link'};
+function renderColorPick(){$('fColor').innerHTML=COLORS.map(([n,c])=>`<button type="button" class="dot" style="background:${c}" data-c="${n}" aria-pressed="${S.draftColor===n}" aria-label="${n}" title="${n}"></button>`).join('')}
+function openSheet(item){S.editing=item?item.id:null;$('fHead').textContent=item?'Edit item':'New item';
+  const it=item||{cat:'Clothing',cond:'Like new',status:'To list',plats:['Rummage']};
+  Object.entries(KEY).forEach(([f,k])=>$('f'+f).value=it[k]??'');
+  document.querySelectorAll('#fPlats input').forEach(c=>c.checked=(it.plats||[]).includes(c.value));
+  S.draftPhotos=[...(it.photos||[])];S.draftColor=it.color||'';
+  $('fDel').hidden=!item;$('fDel').textContent='Delete';$('fDel').dataset.arm='';
+  syncForm();renderPhotos();renderColorPick();$('sheet').classList.add('open')}
+function syncForm(){const st=$('fStatus').value;$('fBuyerBox').hidden=!['On hold',...DONE].includes(st);$('fSoldBox').hidden=!DONE.includes(st);
+  const p=profit({soldPrice:$('fSoldP').value,paid:$('fPaid').value,fees:$('fFees').value});const pr=num($('fPrice').value),pd=num($('fPaid').value);
+  $('fProfit').innerHTML=DONE.includes(st)&&p!=null?`Profit on this piece: <b>${money(p)}</b>`:(pr!=null&&pd!=null?`If it sells at asking: <b>${money(pr-pd)}</b> before fees`:'')}
+function renderPhotos(){$('fPhotos').innerHTML=S.draftPhotos.map((p,k)=>`<figure><img src="${esc(p)}" alt="Photo ${k+1}"><button type="button" data-k="${k}" aria-label="Remove photo ${k+1}">×</button></figure>`).join('')+(S.draftPhotos.length<3?'<div class="addph" id="addph" role="button" tabindex="0">+ Add photo</div>':'')}
+function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const s=Math.min(1,1400/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82))};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('bad'))};im.src=u})}
+$('fPhotos').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b){S.draftPhotos.splice(+b.dataset.k,1);renderPhotos();return}if(e.target.closest('#addph'))$('fFile').click()});
+$('fPhotos').addEventListener('keydown',e=>{if(e.target.id==='addph'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();$('fFile').click()}});
+$('fFile').addEventListener('change',async e=>{for(const f of [...e.target.files].slice(0,3-S.draftPhotos.length)){try{S.draftPhotos.push(await shrink(f))}catch(_){toast("That photo couldn't be read.")}}e.target.value='';renderPhotos()});
+$('fColor').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;S.draftColor=S.draftColor===b.dataset.c?'':b.dataset.c;renderColorPick()});
+['fStatus','fSoldP','fPaid','fFees','fPrice'].forEach(id=>$(id).addEventListener('input',syncForm));
+$('fSave').addEventListener('click',()=>{const prev=byId(S.editing);const it=prev?{...prev}:{id:uid()};
+  Object.entries(KEY).forEach(([f,k])=>it[k]=$('f'+f).value.trim());
+  it.plats=[...document.querySelectorAll('#fPlats input:checked')].map(c=>c.value);it.photos=[...S.draftPhotos];it.color=S.draftColor;
+  if(!it.title){toast('Give it a title first.');$('fTitle').focus();return}
+  if(it.status!=='To list'&&!it.listedAt)it.listedAt=today();
+  const broke=prev&&!DONE.includes(prev.status)&&DONE.includes(it.status)&&S.outfits.some(o=>o.itemIds.includes(it.id));
+  if(prev)S.items[S.items.indexOf(prev)]=it;else S.items.unshift(it);
+  persist();closeAll();renderItems();toast(broke?'Saved. Its outfit is now incomplete.':prev?'Saved.':'Added.')});
+$('fDel').addEventListener('click',()=>{const b=$('fDel');if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Tap again to delete';return}S.items=S.items.filter(i=>i.id!==S.editing);persist();closeAll();renderItems();toast('Deleted.')});
+function closeAll(){document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('open'))}
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',closeAll));
+document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s)closeAll()}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('.item');if(b)openSheet(byId(b.dataset.id))});
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){S.filter=b.dataset.f;renderItems()}});
+$('q').addEventListener('input',e=>{S.q=e.target.value;renderItems()});
+
+// ---------- outfits ----------
+const sumOf=ids=>ids.reduce((a,id)=>a+(num(byId(id)?.price)||0),0);
+function renderOutfits(){$('olist').innerHTML=S.outfits.length?S.outfits.map(o=>{const its=o.itemIds.map(byId).filter(Boolean);const ok=outfitOk(o);const soldAll=its.length&&its.every(i=>DONE.includes(i.status));const nSold=its.filter(i=>DONE.includes(i.status)).length;
+  const st=soldAll?'Sold':ok?'Complete':'Incomplete';
+  return `<button class="ocard" data-o="${esc(o.id)}"><div class="othumbs">${its.slice(0,4).map(i=>i.photos[0]?`<img src="${esc(i.photos[0])}" alt="">`:'<div class="ph"></div>').join('')}</div>
+  <div class="row" style="justify-content:space-between"><div><b style="font-weight:500">${esc(o.name||'Untitled outfit')}</b><div class="meta">${its.length} pieces · ${money(sumOf(o.itemIds))} separately</div>
+  <span class="badge b-${st}">${st}${st==='Incomplete'&&nSold?` · ${nSold} sold separately`:''}</span></div><div class="price">${money(num(o.price))}</div></div></button>`}).join(''):'<div class="empty">No outfits yet. Tap + to group a few pieces.</div>'}
+function openOutfit(o,preIds){S.oEditing=o?o.id:null;$('oHead').textContent=o?'Edit outfit':'New outfit';$('oName').value=o?.name||'';S.oDraft=new Set(o?o.itemIds:(preIds||[]));
+  $('oPrice').value=o?.price||'';$('oDel').hidden=!o;$('oDel').textContent='Delete outfit';$('oDel').dataset.arm='';$('oSellBox').hidden=!(o&&outfitOk(o));$('oBuyer').value='';$('oPay').value='';
+  if(!o&&S.oDraft.size)$('oPrice').value=Math.round(sumOf([...S.oDraft])*.9);renderOPick();$('osheet').classList.add('open')}
+function renderOPick(){const cand=S.items.filter(i=>['Available','On hold','To list'].includes(i.status)||S.oDraft.has(i.id));
+  $('oPick').innerHTML=cand.map(i=>`<label><input type="checkbox" data-id="${esc(i.id)}" ${S.oDraft.has(i.id)?'checked':''}>${i.photos[0]?`<img src="${esc(i.photos[0])}" alt="">`:''}<span>${esc(i.title)} <span class="note">· ${esc(i.size||'')} · ${money(num(i.price))}${DONE.includes(i.status)?' · sold':''}</span></span></label>`).join('')||'<p class="note">No available pieces.</p>';
+  const sum=sumOf([...S.oDraft]),p=num($('oPrice').value);$('oSum').textContent=S.oDraft.size?`Separately: ${money(sum)}${p!=null&&p<sum?` · buyer saves ${money(sum-p)} (${Math.round((1-p/sum)*100)}%)`:''}`:'Pick two or more pieces.'}
+$('oPick').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;e.target.checked?S.oDraft.add(id):S.oDraft.delete(id);renderOPick()});
+$('oPrice').addEventListener('input',renderOPick);
+$('olist').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(b)openOutfit(S.outfits.find(o=>o.id===b.dataset.o))});
+$('oSave').addEventListener('click',()=>{if(S.oDraft.size<2){toast('An outfit needs at least two pieces.');return}
+  const o=S.outfits.find(x=>x.id===S.oEditing)||{id:uid()};o.name=$('oName').value.trim()||'Outfit';o.itemIds=[...S.oDraft];o.price=$('oPrice').value.trim();
+  if(!S.oEditing)S.outfits.unshift(o);persist();closeAll();renderOutfits();renderItems();toast('Outfit saved.')});
+$('oDel').addEventListener('click',()=>{const b=$('oDel');if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Tap again to delete';return}S.outfits=S.outfits.filter(o=>o.id!==S.oEditing);persist();closeAll();renderOutfits();toast('Outfit deleted. Its pieces are untouched.')});
+$('oSell').addEventListener('click',()=>{const o=S.outfits.find(x=>x.id===S.oEditing);if(!o)return;const its=o.itemIds.map(byId).filter(Boolean);const total=num(o.price)||0;const sum=sumOf(o.itemIds)||1;let left=total;
+  its.forEach((i,k)=>{const share=k===its.length-1?left:Math.round(total*(num(i.price)||0)/sum*100)/100;left=Math.round((left-share)*100)/100;i.status='Sold';i.soldPrice=String(share);i.buyer=$('oBuyer').value.trim();i.pay=$('oPay').value});
+  persist();closeAll();renderOutfits();renderItems();toast(`Outfit sold · ${its.length} pieces marked sold.`)});
+
+// ---------- slide renderer ----------
+const TH={rummage:{bg:'#f6f2ea',ink:'#2b2924',mut:'#77706a',acc:'#2c7a74',sold:'#8a4b5a',band:'#e9e3d8',tf:'"Instrument Sans"',tw:700,bf:'"Instrument Sans"'},
+          shop:{bg:'#f3ece2',ink:'#3f352d',mut:'#86776a',acc:'#2c7a74',sold:'#8a4b5a',band:'#e6dacb',tf:'"Cormorant Garamond"',tw:600,bf:'Jost'}};
+const th=()=>TH[S.deck.mode];
+async function fontsReady(){await Promise.all(['700 60px "Instrument Sans"','600 24px "Instrument Sans"','400 28px "Instrument Sans"','600 60px "Cormorant Garamond"','400 28px Jost','500 24px Jost'].map(f=>document.fonts.load(f).catch(()=>{})))}
+const imgCache=new Map();
+function loadImg(src){if(!src)return Promise.resolve(null);if(!imgCache.has(src))imgCache.set(src,new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src}));return imgCache.get(src)}
+function rr(x,X,Y,W,H,R){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
+function cover(x,im,X,Y,W,H){const t=th();x.save();rr(x,X,Y,W,H,12);x.clip();if(im){const s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;x.drawImage(im,X+(W-w)/2,Y+(H-h)/2,w,h)}else{x.fillStyle=t.band;x.fillRect(X,Y,W,H);x.fillStyle=t.mut;x.font=`500 28px ${t.bf}`;x.textAlign='center';x.fillText('No photo yet',X+W/2,Y+H/2);x.textAlign='left'}x.restore()}
+function photos(x,ims){const n=ims.length;if(n<=1)cover(x,ims[0]||null,70,130,860,700);else if(n===2){cover(x,ims[0],70,130,420,700);cover(x,ims[1],510,130,420,700)}else{cover(x,ims[0],70,130,580,700);cover(x,ims[1],670,130,260,340);cover(x,ims[2],670,490,260,340)}}
+function wrap(x,t,X,Y,maxW,lh,maxL){const words=String(t||'').split(/\s+/).filter(Boolean);let line='',n=0;for(const w of words){const test=line?line+' '+w:w;if(x.measureText(test).width>maxW&&line){n++;if(n>=maxL){x.fillText(line+'…',X,Y);return Y+lh}x.fillText(line,X,Y);Y+=lh;line=w}else line=test}if(line){x.fillText(line,X,Y);Y+=lh}return Y}
+function spaced(x,px){try{x.letterSpacing=px+'px'}catch(e){}}
+function eyebrow(x,txt,X,Y){const t=th();x.font=`600 22px ${t.bf}`;x.fillStyle=t.mut;spaced(x,2);x.fillText(txt.toUpperCase(),X,Y);spaced(x,0)}
+function pill(x,lab,right,Y){const t=th();const col=lab==='Available'?t.acc:lab==='Sold'?t.sold:'#9a6820';x.font=`600 24px ${t.bf}`;const w=x.measureText(lab).width+44;x.fillStyle=col;rr(x,right-w,Y,w,46,23);x.fill();x.fillStyle='#fff';x.fillText(lab,right-w+22,Y+32)}
+function stamp(x,cx,cy){const t=th();x.save();x.translate(cx,cy);x.rotate(-.16);x.strokeStyle=t.sold;x.fillStyle='rgba(246,242,234,.85)';x.lineWidth=6;rr(x,-160,-58,320,116,14);x.fill();x.stroke();x.fillStyle=t.sold;x.font=`700 78px ${t.tf}`;x.textAlign='center';x.textBaseline='middle';x.fillText('SOLD',0,4);x.restore()}
+function footer(x,n){const t=th(),d=S.deck;x.font=`500 20px ${t.bf}`;x.fillStyle=t.mut;x.fillText(d.mode==='rummage'?d.titleR:'Casita Sanwell',1000,862);if(n){x.textAlign='right';x.fillText(String(n),1530,862);x.textAlign='left'}}
+const pad=n=>String(n).padStart(2,'0');
+const mdPrice=i=>{const md=S.deck.md;if(!md||!md.ids.has(i.id))return null;const p=num(i.price);return p==null?null:Math.round(p*(1-md.pct/100))};
+function canvas(){const c=document.createElement('canvas');c.width=1600;c.height=900;const x=c.getContext('2d');x.fillStyle=th().bg;x.fillRect(0,0,1600,900);return[c,x]}
+function priceBlock(x,X,y,price,was){const t=th();x.fillStyle=t.ink;x.font=`${t.tw} 84px ${t.tf}`;x.fillText(money(price),X,y);if(was!=null){const w=x.measureText(money(price)).width;x.font=`500 40px ${t.bf}`;x.fillStyle=t.mut;const wx=X+w+24;x.fillText(money(was),wx,y-6);const ww=x.measureText(money(was)).width;x.fillRect(wx,y-20,ww,3)}return y}
+async function itemSlide(i,n){const [c,x]=canvas();const t=th();const links=[];
+  photos(x,await Promise.all(i.photos.slice(0,3).map(loadImg)));
+  eyebrow(x,`${pad(n)} / ${i.cat}`,70,92);
+  const sold=DONE.includes(i.status);pill(x,sold?'Sold':i.status==='On hold'?'On hold':'Available',1530,60);if(sold)stamp(x,500,480);
+  const X=1000,W=530;let y=210;
+  if(i.brand){x.font=`600 24px ${t.bf}`;x.fillStyle=t.mut;spaced(x,1.5);x.fillText(i.brand.toUpperCase(),X,y);spaced(x,0);y+=66}
+  x.fillStyle=t.ink;x.font=`${t.tw} ${S.deck.mode==='shop'?64:56}px ${t.tf}`;y=wrap(x,i.title,X,y,W,62,3);
+  const mp=mdPrice(i);y=priceBlock(x,X,y+76,mp??num(i.price),mp!=null?num(i.price):null);
+  if(i.size){y+=58;x.font=`700 24px ${t.bf}`;x.fillStyle=t.ink;spaced(x,1.5);x.fillText(('Size  '+i.size).toUpperCase(),X,y);spaced(x,0)}
+  y+=56;x.font=`400 28px ${t.bf}`;x.fillStyle=t.ink;let lines=0;for(const ln of String(i.desc||'').split('\n').map(s=>s.trim()).filter(Boolean)){if(lines>=5||y>760)break;const y0=y;y=wrap(x,ln,X,y,W,40,2);lines+=Math.round((y-y0)/40)}
+  if(i.cond&&y<800){x.font=`400 21px ${t.bf}`;x.fillStyle=t.mut;x.fillText(i.cond+' condition',X,y+8);y+=40}
+  if(/^https:\/\//i.test(i.link||'')&&y<820){x.font=`500 22px ${t.bf}`;x.fillStyle=t.acc;const lab='Original product page ↗';const w=x.measureText(lab).width;x.fillText(lab,X,y+8);x.fillRect(X,y+14,w,2);links.push({x:X,y:y-16,w,h:34,url:i.link})}
+  footer(x,null);return{c,links}}
+async function outfitSlide(o,n){const [c,x]=canvas();const t=th();const its=o.itemIds.map(byId).filter(Boolean);
+  photos(x,await Promise.all(its.slice(0,3).map(i=>loadImg(i.photos[0]))));
+  eyebrow(x,`${pad(n)} / Outfit`,70,92);pill(x,'Available',1530,60);
+  const X=1000,W=530;let y=210;x.fillStyle=t.ink;x.font=`${t.tw} ${S.deck.mode==='shop'?64:56}px ${t.tf}`;y=wrap(x,o.name,X,y,W,62,2);
+  const sum=sumOf(o.itemIds),p=num(o.price)??sum;y=priceBlock(x,X,y+76,p,p<sum?sum:null);
+  if(p<sum){y+=52;x.font=`600 26px ${t.bf}`;x.fillStyle=t.acc;x.fillText(`Save ${money(sum-p)} when bought together`,X,y)}
+  y+=58;x.font=`400 26px ${t.bf}`;for(const i of its.slice(0,5)){x.fillStyle=t.ink;y=wrap(x,[i.brand,i.title].filter(Boolean).join(' '),X,y,W,34,1);x.fillStyle=t.mut;x.font=`400 22px ${t.bf}`;x.fillText([i.size&&('Size '+i.size),money(num(i.price))].filter(Boolean).join(' · '),X,y);y+=44;x.font=`400 26px ${t.bf}`}
+  footer(x,null);return{c,links:[]}}
+function dividerSlide(cat){const [c,x]=canvas();const t=th();const d=S.deck;eyebrow(x,d.mode==='rummage'?d.titleR:'Casita Sanwell',140,380);
+  x.fillStyle=t.ink;x.font=`${t.tw} 130px ${t.tf}`;x.fillText(cat,140,520);const pr=d.promos[cat];if(pr){x.font=`400 36px ${t.bf}`;x.fillStyle=t.ink;wrap(x,pr,140,610,1200,50,3)}return{c,links:[]}}
+function coverSlide(cats,count){const [c,x]=canvas();const t=th();const d=S.deck,r=d.mode==='rummage';
+  x.font=`500 24px ${t.bf}`;x.fillStyle=t.mut;x.fillText(cats.join('  ·  '),140,110);
+  if(!r){x.strokeStyle=t.acc;x.lineWidth=2;x.beginPath();x.moveTo(140,300);x.lineTo(300,300);x.stroke()}
+  x.fillStyle=t.ink;x.font=`${t.tw} ${r?110:130}px ${t.tf}`;let y=wrap(x,r?d.titleR:d.titleS,140,r?420:440,1300,118,2);
+  x.font=`400 36px ${t.bf}`;x.fillStyle=t.ink;y=wrap(x,r?d.subR:d.subS,140,y+30,1250,50,2);
+  if(d.md){x.font=`600 32px ${t.bf}`;x.fillStyle=t.acc;x.fillText(`${d.md.pct}% off everything in this deck`,140,y+40)}
+  x.font=`500 26px ${t.bf}`;x.fillStyle=t.mut;x.fillText(`${count} piece${count===1?'':'s'} · ${prettyDate()}`,140,820);return{c,links:[]}}
+async function squareImg(i){const c=document.createElement('canvas');c.width=c.height=1080;const x=c.getContext('2d');x.fillStyle='#f3ece2';x.fillRect(0,0,1080,1080);
+  const im=await loadImg(i.photos[0]);x.save();rr(x,40,40,1000,920,12);x.clip();if(im){const s=Math.max(1000/im.width,920/im.height);x.drawImage(im,40+(1000-im.width*s)/2,40+(920-im.height*s)/2,im.width*s,im.height*s)}x.restore();
+  x.fillStyle='#3f352d';x.font='600 40px "Cormorant Garamond"';x.textAlign='center';x.fillText('Casita Sanwell',540,1035);return c}
+const deckItems=()=>S.items.filter(i=>['Available','On hold'].includes(i.status)||(S.deck.showSold&&DONE.includes(i.status)));
+const deckOutfits=()=>S.outfits.filter(outfitOk);
+function plan(){const items=deckItems().filter(i=>!S.deck.skip.has(i.id)),outs=deckOutfits().filter(o=>!S.deck.skip.has(o.id));
+  const cats=CATS.filter(c=>items.some(i=>i.cat===c));const secs=[...cats,...(outs.length?['Outfits']:[])];const div=secs.length>1;
+  const p=[{t:'cover',cats:secs,count:items.filter(i=>!DONE.includes(i.status)).length+outs.length}];let n=0;
+  for(const c of cats){if(div||S.deck.promos[c])p.push({t:'div',cat:c});items.filter(i=>i.cat===c).forEach(i=>p.push({t:'item',i,n:++n}))}
+  if(outs.length){if(div||S.deck.promos.Outfits)p.push({t:'div',cat:'Outfits'});outs.forEach(o=>p.push({t:'out',o,n:++n}))}return p}
+async function buildSlides(){await fontsReady();const out=[];for(const s of plan())out.push(s.t==='cover'?coverSlide(s.cats,s.count):s.t==='div'?dividerSlide(s.cat):s.t==='item'?await itemSlide(s.i,s.n):await outfitSlide(s.o,s.n));return out}
+
+// ---------- deck view ----------
+let rT;const later=(ms=250)=>{clearTimeout(rT);rT=setTimeout(preview,ms)};
+function renderDeck(){const d=S.deck,r=d.mode==='rummage';$('mR').setAttribute('aria-pressed',r);$('mS').setAttribute('aria-pressed',!r);
+  $('dTitle').value=r?d.titleR:d.titleS;$('dSub').value=r?d.subR:d.subS;$('dSold').checked=d.showSold;$('dSq').hidden=r;
+  $('mdBox').innerHTML=d.md?`<div class="mdbanner"><span>Markdown deck: <b>${d.md.pct}% off</b> ${d.md.ids.size} pieces that aren't moving. Prices in the catalog stay the same.</span><button class="btn alt sm" id="mdClear">Clear markdown</button></div>`:'';
+  const secs=[...new Set([...deckItems().map(i=>i.cat),...(deckOutfits().length?['Outfits']:[])])];
+  $('promos').innerHTML=secs.map(c=>`<label>${esc(c)}<input data-promo="${esc(c)}" value="${esc(d.promos[c]||'')}" placeholder="e.g. 10% off when you buy 2 or more"></label>`).join('')+'<p class="note">Shows on that section\'s divider slide.</p>';
+  const its=deckItems(),outs=deckOutfits();
+  $('pick').innerHTML=(its.length||outs.length)?[...its.map(i=>({id:i.id,img:i.photos[0],t:i.title,m:`${i.status} · ${money(mdPrice(i)??num(i.price))}`})),...outs.map(o=>({id:o.id,img:byId(o.itemIds[0])?.photos[0],t:'Outfit: '+o.name,m:money(num(o.price))}))]
+    .map(r=>`<label><input type="checkbox" data-id="${esc(r.id)}" ${d.skip.has(r.id)?'':'checked'}>${r.img?`<img src="${esc(r.img)}" alt="">`:''}<span>${esc(r.t)} <span class="note">· ${esc(r.m)}</span></span></label>`).join(''):'<p class="note">Mark pieces Available to put them in a deck.</p>';
+  later(150)}
+async function preview(){const sl=await buildSlides();$('dCount').textContent=`${sl.length} slides · landscape · swipe to page through`;$('strip').innerHTML='';sl.forEach((s,k)=>{const im=new Image();im.src=s.c.toDataURL('image/jpeg',.7);im.alt=k?`Slide ${k+1}`:'Cover slide';$('strip').appendChild(im)})}
+$('mR').addEventListener('click',()=>{S.deck.mode='rummage';renderDeck()});
+$('mS').addEventListener('click',()=>{S.deck.mode='shop';renderDeck()});
+$('dTitle').addEventListener('input',e=>{S.deck[S.deck.mode==='rummage'?'titleR':'titleS']=e.target.value;persist();later(400)});
+$('dSub').addEventListener('input',e=>{S.deck[S.deck.mode==='rummage'?'subR':'subS']=e.target.value;persist();later(400)});
+$('dSold').addEventListener('change',e=>{S.deck.showSold=e.target.checked;renderDeck()});
+$('promos').addEventListener('input',e=>{const c=e.target.dataset.promo;if(c==null)return;S.deck.promos[c]=e.target.value;persist();later(400)});
+$('pick').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;e.target.checked?S.deck.skip.delete(id):S.deck.skip.add(id);later(150)});
+$('mdBox').addEventListener('click',e=>{if(e.target.id==='mdClear'){S.deck.md=null;S.deck.skip=new Set();renderDeck()}});
+
+// ---------- downloads ----------
+let dl=null;
+async function save(filename,blob){
+  if(dl){try{await dl.save({filename,data:blob});return true}catch(e){try{await dl.save({filename,data:new Uint8Array(await blob.arrayBuffer())});return true}catch(e2){toast('Download was cancelled or blocked.');return false}}}
+  const file=new File([blob],filename,{type:blob.type||'application/octet-stream'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:filename});return true}catch(e){if(e&&e.name==='AbortError')return false}}
+  try{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return true}catch(e){toast("Couldn't save the file.");return false}}
+const slug=s=>String(s||'deck').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'deck';
+$('dPdf').addEventListener('click',async()=>{if(!window.jspdf){toast('PDF tool is still loading. Try again in a moment.');return}
+  const sl=await buildSlides();const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'pt',format:[1600,900],compress:true});
+  sl.forEach((s,k)=>{if(k)doc.addPage([1600,900],'landscape');doc.addImage(s.c.toDataURL('image/jpeg',.86),'JPEG',0,0,1600,900);s.links.forEach(l=>doc.link(l.x,l.y,l.w,l.h,{url:l.url}))});
+  const d=S.deck;if(await save(slug(d.mode==='rummage'?d.titleR:d.titleS)+'.pdf',doc.output('blob')))toast('Deck saved.')});
+$('dSq').addEventListener('click',async()=>{if(!window.JSZip){toast('Still loading. Try again in a moment.');return}await fontsReady();
+  const items=deckItems().filter(i=>!S.deck.skip.has(i.id)&&i.photos[0]);if(!items.length){toast('No pieces with photos in this deck.');return}
+  const z=new window.JSZip();for(const i of items){const c=await squareImg(i);z.file(slug(i.title)+'.jpg',await new Promise(r=>c.toBlob(r,'image/jpeg',.9)))}
+  if(await save('casita-sanwell-photos.zip',await z.generateAsync({type:'blob'})))toast(`${items.length} photos saved.`)});
+$('backup').addEventListener('click',async()=>{if(await save('casita-backup-'+today()+'.json',new Blob([JSON.stringify(snapshot())],{type:'application/json'}))){S.set.lastBackup=today();persist();renderItems();toast('Backup saved.')}});
+$('restore').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d||!(Array.isArray(d)||Array.isArray(d.items)))throw 0;adopt(d);persist();renderItems();renderOutfits();toast(`Restored ${S.items.length} items.`)}catch(_){toast("That file isn't a Casita backup.")}e.target.value=''});
+
+// ---------- tabs ----------
+let cur='items';
+function tab(t){cur=t;$('vItems').hidden=t!=='items';$('vOut').hidden=t!=='out';$('vDeck').hidden=t!=='deck';$('add').hidden=t==='deck';
+  $('tItems').setAttribute('aria-current',t==='items');$('tOut').setAttribute('aria-current',t==='out');$('tDeck').setAttribute('aria-current',t==='deck');
+  $('add').setAttribute('aria-label',t==='out'?'New outfit':'Add an item');
+  if(t==='deck')renderDeck();if(t==='out')renderOutfits();if(t==='items')renderItems();window.scrollTo(0,0)}
+$('tItems').addEventListener('click',()=>tab('items'));$('tOut').addEventListener('click',()=>tab('out'));$('tDeck').addEventListener('click',()=>tab('deck'));
+$('add').addEventListener('click',()=>cur==='out'?openOutfit(null):openSheet(null));
+
+(async()=>{const st=await kvGet('state');const old=st?null:await kvGet('items');
+  if(st)adopt(st);else if(old)adopt(old);else{S.items=samples();persist()}renderItems();
+  try{const cl=window.claude;dl=cl&&cl.use?await cl.use('downloads'):null}catch(e){dl=null}
+  })();
+}
+</script>
+</body>
+</html>
